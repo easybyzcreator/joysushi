@@ -1,0 +1,39 @@
+
+{
+  "name": "Joy Sushi - Cardápio Digital",
+  "short_name": "Joy Sushi",
+  "description": "Sistema de cardápio digital e gestão de pedidos da Joy Sushi.",
+  "id": "/order/joy-unit",
+  "start_url": "/order/joy-unit",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "orientation": "portrait",
+  "scope": "/",
+  "icons": [
+    {
+      "src": "https://i.ibb.co/MyRs5nTt/patitour-2026-01-20-T185937-779.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://i.ibb.co/MyRs5nTt/patitour-2026-01-20-T185937-779.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://i.ibb.co/MyRs5nTt/patitour-2026-01-20-T185937-779.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "https://i.ibb.co/MyRs5nTt/patitour-2026-01-20-T185937-779.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

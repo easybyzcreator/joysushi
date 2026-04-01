@@ -1,0 +1,17 @@
+
+{
+  "rewrites": [
+    {
+      "source": "/order/(.*)",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/admin-app(.*)",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}

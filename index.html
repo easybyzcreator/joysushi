@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Joy Sushi - Cardápio Digital</title>
+    
+    <!-- PWA Meta Tags dinâmicas baseadas na rota -->
+    <script>
+      (function() {
+        const path = window.location.pathname;
+        const isAdminRoute = path === '/admin-app' || path.startsWith('/admin-app/');
+        
+        const manifest = isAdminRoute ? '/manifest-admin.json' : '/manifest.json';
+        const icon = isAdminRoute 
+          ? 'https://i.ibb.co/m5VR0BtY/patitour-2026-01-23-T152442-894.png' 
+          : 'https://i.ibb.co/MyRs5nTt/patitour-2026-01-20-T185937-779.png';
+        const pwaTitle = isAdminRoute ? 'Admin' : 'Joy Sushi';
+
+        // Injeta o Manifesto
+        const linkManifest = document.createElement('link');
+        linkManifest.rel = 'manifest';
+        linkManifest.id = 'pwa-manifest';
+        linkManifest.href = manifest;
+        document.head.appendChild(linkManifest);
+
+        // Injeta o Favicon
+        const linkFavicon = document.createElement('link');
+        linkFavicon.rel = 'icon';
+        linkFavicon.type = 'image/png';
+        linkFavicon.href = icon;
+        document.head.appendChild(linkFavicon);
+
+        // Injeta o Apple Touch Icon
+        const linkApple = document.createElement('link');
+        linkApple.rel = 'apple-touch-icon';
+        linkApple.href = icon;
+        document.head.appendChild(linkApple);
+        
+        // Injeta o título do PWA para Apple
+        const metaTitle = document.createElement('meta');
+        metaTitle.name = 'apple-mobile-web-app-title';
+        metaTitle.content = pwaTitle;
+        document.head.appendChild(metaTitle);
+        
+        // Apple capability
+        const appleCap = document.createElement('meta');
+        appleCap.name = 'apple-mobile-web-app-capable';
+        appleCap.content = 'yes';
+        document.head.appendChild(appleCap);
+      })();
+    </script>
+    
+    <meta name="theme-color" content="#0f172a" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+      html, body {
+        overflow-x: hidden;
+        width: 100%;
+        position: relative;
+      }
+      body {
+        font-family: 'Inter', sans-serif;
+        background-color: #0f172a;
+        color: #f8fafc;
+      }
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #1e293b;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #f97316;
+        border-radius: 4px;
+      }
+      .sushi-bg {
+        background-image: linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.85)), url('https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&q=80&w=2070');
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+      }
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "firebase/": "https://esm.sh/firebase@^12.8.0/"
+  }
+}
+</script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      const path = window.location.pathname;
+      const isAdminRoute = path === '/admin-app' || path.startsWith('/admin-app/');
+      
+      // O PWA Admin NÃO utiliza Service Worker para evitar conflito de escopo/domínio
+      // Registro do SW apenas para rotas de clientes (vendas)
+      if (!isAdminRoute) {
+        navigator.serviceWorker.register('/sw.js', { scope: '/' })
+          .then(reg => console.log('Site PWA Service Worker registered at scope:', reg.scope))
+          .catch(err => console.error('Site PWA SW registration failed:', err));
+      } else {
+        console.log('Admin-app route: Service Worker registration bypassed for PWA independence.');
+      }
+    });
+  }
+</script>
+<link rel="stylesheet" href="/index.css">
+    <!-- Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '882612881322752');
+    if (window.location.pathname.indexOf('/order/') !== -1) {
+      fbq('track', 'PageView');
+    }
+    </script>
+    <!-- End Meta Pixel Code -->
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+</body>
+</html>

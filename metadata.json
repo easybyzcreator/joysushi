@@ -1,0 +1,5 @@
+{
+  "name": "https://joysushi.vercel.app/",
+  "description": "Um sistema completo de cardápio digital para a Joy Sushi, incluindo painel administrativo para gestão de itens e promoções, e um link de vendas intuitivo para clientes realizarem pedidos com checkout integrado.",
+  "requestFramePermissions": []
+}
